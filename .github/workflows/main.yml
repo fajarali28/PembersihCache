@@ -12,7 +12,7 @@ jobs:
     steps:
     - name: Generate Project Files
       run: |
-        python3 -c '
+        python3 - << 'EOF'
         import os, textwrap
 
         def write_file(path, content):
@@ -229,7 +229,7 @@ jobs:
                     Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
                 ) ?: return false
 
-                val colonSplitter = TextUtils.SimpleStringSplitter(":")
+                val colonSplitter = TextUtils.SimpleStringSplitter(':')
                 colonSplitter.setString(enabledServices)
                 while (colonSplitter.hasNext()) {
                     val componentName = colonSplitter.next()
@@ -258,5 +258,3 @@ jobs:
 
             override fun onAccessibilityEvent(event: AccessibilityEvent?) {
                 if (!isCleaningActive) return
-                val rootNode = rootInActiveWindow ?: return
-
