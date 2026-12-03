@@ -14,7 +14,7 @@ jobs:
       run: |
         mkdir -p app/src/main/res/values app/src/main/res/xml app/src/main/res/layout app/src/main/java/com/example/oneclickcleaner
         python3 - << 'EOF'
-        c = ":"
+        c = chr(58)
         open("settings.gradle.kts","w").write('pluginManagement{repositories{google();mavenCentral();gradlePluginPortal()}}\ndependencyResolutionManagement{repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS);repositories{google();mavenCentral()}}\nrootProject.name="PembersihCache"\ninclude(":app")')
         open("build.gradle.kts","w").write('plugins{id("com.android.application") version "8.2.2" apply false;id("org.jetbrains.kotlin.android") version "1.9.22" apply false}')
         open("gradle.properties","w").write("org.gradle.jvmargs=-Xmx2048m\nandroid.useAndroidX=true\nkotlin.code.style=official\nandroid.nonTransitiveRClass=true")
@@ -28,7 +28,7 @@ jobs:
     - name: Buat File Kotlin
       run: |
         python3 - << 'EOF'
-        c = ":"
+        c = chr(58)
         open("app/src/main/java/com/example/oneclickcleaner/MainActivity.kt","w").write(f'''package com.example.oneclickcleaner
         import android.content.Context
         import android.content.Intent
