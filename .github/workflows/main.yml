@@ -13,10 +13,20 @@ jobs:
     - name: Checkout Kode
       uses: actions/checkout@v4
 
-    - name: Perbaiki Tanda Titik Dua XML Otomatis
+    - name: Perbaiki Semua XML Dengan Python
       run: |
-        find app/src/main -name "*.xml" -exec sed -i 's/android /android:/g' {} +
-        find app/src/main -name "*.xml" -exec sed -i 's/xmlns android=/xmlns:android=/g' {} +
+        python3 -c '
+        import glob, re
+        for path in glob.glob("app/src/main/**/*.xml", recursive=True):
+            with open(path, "r") as f:
+                s = f.read()
+            s = re.sub(r"xmlns\s+android=", "xmlns:android=", s)
+            s = re.sub(r"xmlns\s+tools=", "xmlns:tools=", s)
+            s = re.sub(r"\bandroid\s+([a-zA-Z0-9_]+)\s*=", r"android:\1=", s)
+            s = re.sub(r"\btools\s+([a-zA-Z0-9_]+)\s*=", r"tools:\1=", s)
+            with open(path, "w") as f:
+                f.write(s)
+        '
 
     - name: Setup Java 17
       uses: actions/setup-java@v4
