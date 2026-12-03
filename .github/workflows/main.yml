@@ -13,72 +13,10 @@ jobs:
     - name: Checkout Kode
       uses: actions/checkout@v4
 
-    - name: Buat File XML Otomatis
+    - name: Perbaiki Tanda Titik Dua XML Otomatis
       run: |
-        cat << 'EOF' > app/src/main/AndroidManifest.xml
-        <?xml version="1.0" encoding="utf-8"?>
-        <manifest xmlns:android="http://android.com">
-            <queries>
-                <package android:name="com.instagram.android" />
-                <package android:name="com.facebook.katana" />
-            </queries>
-            <application
-                android:allowBackup="true"
-                android:label="@string/app_name"
-                android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar">
-                <activity
-                    android:name=".MainActivity"
-                    android:exported="true">
-                    <intent-filter>
-                        <action android:name="android.intent.action.MAIN" />
-                        <category android:name="android.intent.category.LAUNCHER" />
-                    </intent-filter>
-                </activity>
-                <service
-                    android:name=".CacheCleanerService"
-                    android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-                    android:exported="true">
-                    <intent-filter>
-                        <action android:name="android.accessibilityservice.AccessibilityService" />
-                    </intent-filter>
-                    <meta-data
-                        android:name="android.accessibilityservice"
-                        android:resource="@xml/accessibility_service_config" />
-                </service>
-            </application>
-        </manifest>
-        EOF
-
-        cat << 'EOF' > app/src/main/res/xml/accessibility_service_config.xml
-        <?xml version="1.0" encoding="utf-8"?>
-        <accessibility-service xmlns:android="http://android.com"
-            android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
-            android:accessibilityFeedbackType="feedbackGeneric"
-            android:accessibilityFlags="flagDefault"
-            android:canRetrieveWindowContent="true"
-            android:description="@string/app_name"
-            android:notificationTimeout="100"
-            android:packageNames="com.android.settings" />
-        EOF
-
-        cat << 'EOF' > app/src/main/res/layout/activity_main.xml
-        <?xml version="1.0" encoding="utf-8"?>
-        <RelativeLayout xmlns:android="http://android.com"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="#121212">
-            <Button
-                android:id="@+id/btnCleanCache"
-                android:layout_width="200dp"
-                android:layout_height="200dp"
-                android:layout_centerInParent="true"
-                android:backgroundTint="#00E676"
-                android:text="BERSIHKAN\nCACHE"
-                android:textColor="#000000"
-                android:textSize="20sp"
-                android:textStyle="bold" />
-        </RelativeLayout>
-        EOF
+        find app/src/main -name "*.xml" -exec sed -i 's/android /android:/g' {} +
+        find app/src/main -name "*.xml" -exec sed -i 's/xmlns android=/xmlns:android=/g' {} +
 
     - name: Setup Java 17
       uses: actions/setup-java@v4
