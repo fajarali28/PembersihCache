@@ -12,17 +12,17 @@ jobs:
     steps:
     - name: Generate Project Files
       run: |
-        python3 - << 'EOF'
-        import os
+        python3 -c '
+        import os, textwrap
 
         def write_file(path, content):
             os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
             with open(path, "w") as f:
-                f.write(content.lstrip("\n"))
+                f.write(textwrap.dedent(content).lstrip("\n"))
 
         c = ":"
 
-        write_file("settings.gradle.kts", '''
+        write_file("settings.gradle.kts", """
         pluginManagement {
             repositories {
                 google()
@@ -39,23 +39,23 @@ jobs:
         }
         rootProject.name = "PembersihCache"
         include(":app")
-        ''')
+        """)
 
-        write_file("build.gradle.kts", '''
+        write_file("build.gradle.kts", """
         plugins {
             id("com.android.application") version "8.2.2" apply false
             id("org.jetbrains.kotlin.android") version "1.9.22" apply false
         }
-        ''')
+        """)
 
-        write_file("gradle.properties", '''
+        write_file("gradle.properties", """
         org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
         android.useAndroidX=true
         kotlin.code.style=official
         android.nonTransitiveRClass=true
-        ''')
+        """)
 
-        write_file("app/build.gradle.kts", '''
+        write_file("app/build.gradle.kts", """
         plugins {
             id("com.android.application")
             id("org.jetbrains.kotlin.android")
@@ -88,15 +88,15 @@ jobs:
             implementation("androidx.appcompat:appcompat:1.6.1")
             implementation("com.google.android.material:material:1.11.0")
         }
-        ''')
+        """)
 
-        write_file("app/src/main/res/values/strings.xml", '''
+        write_file("app/src/main/res/values/strings.xml", """
         <resources>
             <string name="app_name">Pembersih Cache</string>
         </resources>
-        ''')
+        """)
 
-        write_file("app/src/main/res/xml/accessibility_service_config.xml", f'''
+        write_file("app/src/main/res/xml/accessibility_service_config.xml", f"""
         <?xml version="1.0" encoding="utf-8"?>
         <accessibility-service xmlns{c}android="http://android.com"
             android{c}accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
@@ -106,9 +106,9 @@ jobs:
             android{c}description="@string/app_name"
             android{c}notificationTimeout="100"
             android{c}packageNames="com.android.settings" />
-        ''')
+        """)
 
-        write_file("app/src/main/res/layout/activity_main.xml", f'''
+        write_file("app/src/main/res/layout/activity_main.xml", f"""
         <?xml version="1.0" encoding="utf-8"?>
         <RelativeLayout xmlns{c}android="http://android.com"
             android{c}layout_width="match_parent"
@@ -125,9 +125,9 @@ jobs:
                 android{c}textSize="20sp"
                 android{c}textStyle="bold" />
         </RelativeLayout>
-        ''')
+        """)
 
-        write_file("app/src/main/AndroidManifest.xml", f'''
+        write_file("app/src/main/AndroidManifest.xml", f"""
         <?xml version="1.0" encoding="utf-8"?>
         <manifest xmlns{c}android="http://android.com">
             <queries>
@@ -159,9 +159,9 @@ jobs:
                 </service>
             </application>
         </manifest>
-        ''')
+        """)
 
-        write_file("app/src/main/java/com/example/oneclickcleaner/MainActivity.kt", '''
+        write_file("app/src/main/java/com/example/oneclickcleaner/MainActivity.kt", """
         package com.example.oneclickcleaner
 
         import android.content.Context
@@ -229,7 +229,7 @@ jobs:
                     Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
                 ) ?: return false
 
-                val colonSplitter = TextUtils.SimpleStringSplitter(':')
+                val colonSplitter = TextUtils.SimpleStringSplitter(":")
                 colonSplitter.setString(enabledServices)
                 while (colonSplitter.hasNext()) {
                     val componentName = colonSplitter.next()
@@ -240,9 +240,9 @@ jobs:
                 return false
             }
         }
-        ''')
+        """)
 
-        write_file("app/src/main/java/com/example/oneclickcleaner/CacheCleanerService.kt", '''
+        write_file("app/src/main/java/com/example/oneclickcleaner/CacheCleanerService.kt", """
         package com.example.oneclickcleaner
 
         import android.accessibilityservice.AccessibilityService
