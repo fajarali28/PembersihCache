@@ -63,7 +63,7 @@ jobs:
                 }}
             }}
             private fun isAccessibilityServiceEnabled(context{c} Context, service{c} Class<*>){c} Boolean {{
-                val expected = "${{context.packageName}}/${{service.name}}"
+                val expected = context.packageName + "/" + service.name
                 val enabled = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
                 val splitter = TextUtils.SimpleStringSplitter('{c}')
                 splitter.setString(enabled)
