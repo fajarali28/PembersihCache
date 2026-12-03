@@ -10,26 +10,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Buat File Konfigurasi
+    - name: Buat Semua File Proyek
       run: |
         mkdir -p app/src/main/res/values app/src/main/res/xml app/src/main/res/layout app/src/main/java/com/example/oneclickcleaner
         python3 - << 'EOF'
         c = chr(58)
-        open("settings.gradle.kts","w").write('pluginManagement{repositories{google();mavenCentral();gradlePluginPortal()}}\ndependencyResolutionManagement{repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS);repositories{google();mavenCentral()}}\nrootProject.name="PembersihCache"\ninclude(":app")')
-        open("build.gradle.kts","w").write('plugins{id("com.android.application") version "8.2.2" apply false;id("org.jetbrains.kotlin.android") version "1.9.22" apply false}')
-        open("gradle.properties","w").write("org.gradle.jvmargs=-Xmx2048m\nandroid.useAndroidX=true\nkotlin.code.style=official\nandroid.nonTransitiveRClass=true")
-        open("app/build.gradle.kts","w").write(f'plugins{{id("com.android.application");id("org.jetbrains.kotlin.android")}}\nandroid{{namespace="com.example.oneclickcleaner";compileSdk=34;defaultConfig{{applicationId="com.example.oneclickcleaner";minSdk=26;targetSdk=34;versionCode=1;versionName="1.0"}};compileOptions{{sourceCompatibility=JavaVersion.VERSION_17;targetCompatibility=JavaVersion.VERSION_17}};kotlinOptions{{jvmTarget="17"}}}}\ndependencies{{implementation("androidx.core{c}core-ktx{c}1.12.0");implementation("androidx.appcompat{c}appcompat{c}1.6.1");implementation("com.google.android.material{c}material{c}1.11.0")}}')
-        open("app/src/main/res/values/strings.xml","w").write('<resources><string name="app_name">Pembersih Cache</string></resources>')
-        open("app/src/main/res/xml/accessibility_service_config.xml","w").write(f'<accessibility-service xmlns{c}android="http://android.com" android{c}accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged" android{c}accessibilityFeedbackType="feedbackGeneric" android{c}accessibilityFlags="flagDefault" android{c}canRetrieveWindowContent="true" android{c}description="@string/app_name" android{c}notificationTimeout="100" android{c}packageNames="com.android.settings"/>')
-        open("app/src/main/res/layout/activity_main.xml","w").write(f'<RelativeLayout xmlns{c}android="http://android.com" android{c}layout_width="match_parent" android{c}layout_height="match_parent" android{c}background="#121212"><Button android{c}id="@+id/btnCleanCache" android{c}layout_width="200dp" android{c}layout_height="200dp" android{c}layout_centerInParent="true" android{c}backgroundTint="#00E676" android{c}text="BERSIHKAN\\nCACHE" android{c}textColor="#000000" android{c}textSize="20sp" android{c}textStyle="bold"/></RelativeLayout>')
-        open("app/src/main/AndroidManifest.xml","w").write(f'<manifest xmlns{c}android="http://android.com"><queries><package android{c}name="com.instagram.android"/><package android{c}name="com.facebook.katana"/></queries><application android{c}allowBackup="true" android{c}label="@string/app_name" android{c}theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"><activity android{c}name=".MainActivity" android{c}exported="true"><intent-filter><action android{c}name="android.intent.action.MAIN"/><category android{c}name="android.intent.category.LAUNCHER"/></intent-filter></activity><service android{c}name=".CacheCleanerService" android{c}permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android{c}exported="true"><intent-filter><action android{c}name="android.accessibilityservice.AccessibilityService"/></intent-filter><meta-data android{c}name="android.accessibilityservice" android{c}resource="@xml/accessibility_service_config"/></service></application></manifest>')
-        EOF
+        def w(p, s):
+            open(p, "w").write(s.replace("COLON", c))
 
-    - name: Buat File Kotlin
-      run: |
-        python3 - << 'EOF'
-        c = chr(58)
-        open("app/src/main/java/com/example/oneclickcleaner/MainActivity.kt","w").write(f'''package com.example.oneclickcleaner
+        w("settings.gradle.kts", 'pluginManagement{repositories{google();mavenCentral();gradlePluginPortal()}}\ndependencyResolutionManagement{repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS);repositories{google();mavenCentral()}}\nrootProject.name="PembersihCache"\ninclude("COLONapp")')
+        w("build.gradle.kts", 'plugins{id("com.android.application") version "8.2.2" apply false;id("org.jetbrains.kotlin.android") version "1.9.22" apply false}')
+        w("gradle.properties", "org.gradle.jvmargs=-Xmx2048m\nandroid.useAndroidX=true\nkotlin.code.style=official\nandroid.nonTransitiveRClass=true")
+        w("app/build.gradle.kts", 'plugins{id("com.android.application");id("org.jetbrains.kotlin.android")}\nandroid{namespace="com.example.oneclickcleaner";compileSdk=34;defaultConfig{applicationId="com.example.oneclickcleaner";minSdk=26;targetSdk=34;versionCode=1;versionName="1.0"};compileOptions{sourceCompatibility=JavaVersion.VERSION_17;targetCompatibility=JavaVersion.VERSION_17};kotlinOptions{jvmTarget="17"}}\ndependencies{implementation("androidx.coreCOLONcore-ktxCOLON1.12.0");implementation("androidx.appcompatCOLONappcompatCOLON1.6.1");implementation("com.google.android.materialCOLONmaterialCOLON1.11.0")}')
+        w("app/src/main/res/values/strings.xml", '<resources><string name="app_name">Pembersih Cache</string></resources>')
+        w("app/src/main/res/xml/accessibility_service_config.xml", '<accessibility-service xmlnsCOLONandroid="httpCOLON//://android.com" androidCOLONaccessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged" androidCOLONaccessibilityFeedbackType="feedbackGeneric" androidCOLONaccessibilityFlags="flagDefault" androidCOLONcanRetrieveWindowContent="true" androidCOLONdescription="@string/app_name" androidCOLONnotificationTimeout="100" androidCOLONpackageNames="com.android.settings"/>')
+        w("app/src/main/res/layout/activity_main.xml", '<RelativeLayout xmlnsCOLONandroid="httpCOLON//://android.com" androidCOLONlayout_width="match_parent" androidCOLONlayout_height="match_parent" androidCOLONbackground="#121212"><Button androidCOLONid="@+id/btnCleanCache" androidCOLONlayout_width="200dp" androidCOLONlayout_height="200dp" androidCOLONlayout_centerInParent="true" androidCOLONbackgroundTint="#00E676" androidCOLONtext="BERSIHKAN\\nCACHE" androidCOLONtextColor="#000000" androidCOLONtextSize="20sp" androidCOLONtextStyle="bold"/></RelativeLayout>')
+        w("app/src/main/AndroidManifest.xml", '<manifest xmlnsCOLONandroid="httpCOLON//://android.com"><queries><package androidCOLONname="com.instagram.android"/><package androidCOLONname="com.facebook.katana"/></queries><application androidCOLONallowBackup="true" androidCOLONlabel="@string/app_name" androidCOLONtheme="@style/Theme.MaterialComponents.DayNight.NoActionBar"><activity androidCOLONname=".MainActivity" androidCOLONexported="true"><intent-filter><action androidCOLONname="android.intent.action.MAIN"/><category androidCOLONname="android.intent.category.LAUNCHER"/></intent-filter></activity><service androidCOLONname=".CacheCleanerService" androidCOLONpermission="android.permission.BIND_ACCESSIBILITY_SERVICE" androidCOLONexported="true"><intent-filter><action androidCOLONname="android.accessibilityservice.AccessibilityService"/></intent-filter><meta-data androidCOLONname="android.accessibilityservice" androidCOLONresource="@xml/accessibility_service_config"/></service></application></manifest>')
+
+        w("app/src/main/java/com/example/oneclickcleaner/MainActivity.kt", '''package com.example.oneclickcleaner
         import android.content.Context
         import android.content.Intent
         import android.net.Uri
@@ -39,71 +37,72 @@ jobs:
         import android.widget.Button
         import android.widget.Toast
         import androidx.appcompat.app.AppCompatActivity
-        class MainActivity {c} AppCompatActivity() {{
+        class MainActivity COLON AppCompatActivity() {
             private val targetPackages = listOf("com.instagram.android", "com.facebook.katana")
-            override fun onCreate(savedInstanceState{c} Bundle?) {{
+            override fun onCreate(savedInstanceStateCOLON Bundle?) {
                 super.onCreate(savedInstanceState)
                 setContentView(R.layout.activity_main)
-                findViewById<Button>(R.id.btnCleanCache).setOnClickListener {{
-                    if (!isAccessibilityServiceEnabled(this, CacheCleanerService{c}{c}class.java)) {{
+                findViewById<Button>(R.id.btnCleanCache).setOnClickListener {
+                    if (!isAccessibilityServiceEnabled(this, CacheCleanerServiceCOLONCOLONclass.java)) {
                         Toast.makeText(this, "Aktifkan Layanan Aksesibilitas", Toast.LENGTH_LONG).show()
                         startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-                    }} else {{
+                    } else {
                         CacheCleanerService.isCleaningActive = true
                         CacheCleanerService.appQueue.clear()
                         CacheCleanerService.appQueue.addAll(targetPackages)
-                        if (CacheCleanerService.appQueue.isNotEmpty()) {{
+                        if (CacheCleanerService.appQueue.isNotEmpty()) {
                             val pkg = CacheCleanerService.appQueue.removeAt(0)
-                            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {{
-                                data = Uri.parse("package:$pkg")
+                            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                                data = Uri.parse("packageCOLON$pkg")
                                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            }})
-                        }}
-                    }}
-                }}
-            }}
-            private fun isAccessibilityServiceEnabled(context{c} Context, service{c} Class<*>){c} Boolean {{
+                            })
+                        }
+                    }
+                }
+            }
+            private fun isAccessibilityServiceEnabled(contextCOLON Context, serviceCOLON Class<*>)COLON Boolean {
                 val expected = context.packageName + "/" + service.name
                 val enabled = Settings.Secure.getString(context.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES) ?: return false
-                val splitter = TextUtils.SimpleStringSplitter('{c}')
+                val splitter = TextUtils.SimpleStringSplitter('COLON')
                 splitter.setString(enabled)
-                while (splitter.hasNext()) {{
+                while (splitter.hasNext()) {
                     if (splitter.next().equals(expected, ignoreCase = true)) return true
-                }}
+                }
                 return false
-            }}
-        }}''')
-        open("app/src/main/java/com/example/oneclickcleaner/CacheCleanerService.kt","w").write(f'''package com.example.oneclickcleaner
+            }
+        }''')
+
+        w("app/src/main/java/com/example/oneclickcleaner/CacheCleanerService.kt", '''package com.example.oneclickcleaner
         import android.accessibilityservice.AccessibilityService
         import android.view.accessibility.AccessibilityEvent
         import android.view.accessibility.AccessibilityNodeInfo
-        class CacheCleanerService {c} AccessibilityService() {{
-            companion object {{
+        class CacheCleanerService COLON AccessibilityService() {
+            companion object {
                 var isCleaningActive = false
                 val appQueue = mutableListOf<String>()
-            }}
-            override fun onAccessibilityEvent(event{c} AccessibilityEvent?) {{
+            }
+            override fun onAccessibilityEvent(eventCOLON AccessibilityEvent?) {
                 if (!isCleaningActive) return
                 val root = rootInActiveWindow ?: return
-                if (!clickText(root, listOf("Penyimpanan", "Storage", "Penyimpanan & cache"))) {{
-                    if (clickText(root, listOf("Hapus cache", "Clear cache", "Bersihkan cache"))) {{
+                if (!clickText(root, listOf("Penyimpanan", "Storage", "Penyimpanan & cache"))) {
+                    if (clickText(root, listOf("Hapus cache", "Clear cache", "Bersihkan cache"))) {
                         performGlobalAction(GLOBAL_ACTION_BACK)
                         performGlobalAction(GLOBAL_ACTION_BACK)
                         isCleaningActive = false
-                    }}
-                }}
-            }}
-            private fun clickText(root{c} AccessibilityNodeInfo, texts{c} List<String>){c} Boolean {{
-                for (t in texts) {{
-                    for (n in root.findAccessibilityNodeInfosByText(t)) {{
-                        if (n.isClickable) {{ n.performAction(AccessibilityNodeInfo.ACTION_CLICK); return true }}
-                        if (n.parent != null && n.parent.isClickable) {{ n.parent.performAction(AccessibilityNodeInfo.ACTION_CLICK); return true }}
-                    }}
-                }}
+                    }
+                }
+            }
+            private fun clickText(rootCOLON AccessibilityNodeInfo, textsCOLON List<String>)COLON Boolean {
+                for (t in texts) {
+                    for (n in root.findAccessibilityNodeInfosByText(t)) {
+                        if (n.isClickable) { n.performAction(AccessibilityNodeInfo.ACTION_CLICK); return true }
+                        if (n.parent != null && n.parent.isClickable) { n.parent.performAction(AccessibilityNodeInfo.ACTION_CLICK); return true }
+                    }
+                }
                 return false
-            }}
-            override fun onInterrupt() {{}}
-        }}''')
+            }
+            override fun onInterrupt() {}
+        }''')
         EOF
 
     - name: Setup Java 17
@@ -125,4 +124,3 @@ jobs:
       with:
         name: PembersihCache-APK
         path: app/build/outputs/apk/debug/app-debug.apk
-        
