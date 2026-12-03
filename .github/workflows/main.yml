@@ -258,3 +258,4 @@ jobs:
 
             override fun onAccessibilityEvent(event: AccessibilityEvent?) {
                 if (!isCleaningActive) return
+                
