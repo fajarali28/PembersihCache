@@ -21,58 +21,81 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val btnClean = findViewById<Button>(R.id.btnCleanCache)
+        findViewById<Button>(R.id.btnCleanCache).setOnClickListener {
 
-        btnClean.setOnClickListener {
-            if (!isAccessibilityServiceEnabled(this, CacheCleanerService::class.java)) {
-                Toast.makeText(this, "Aktifkan Layanan Aksesibilitas terlebih dahulu", Toast.LENGTH_LONG).show()
-                startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-            } else {
-                startCleaningProcess()
+            if (!isAccessibilityServiceEnabled(
+                    this,
+                    CacheCleanerService::class.java
+                )
+            ) {
+                Toast.makeText(
+                    this,
+                    "Aktifkan Layanan Aksesibilitas",
+                    Toast.LENGTH_LONG
+                ).show()
+
+                startActivity(
+                    Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)
+                )
+
+                return@setOnClickListener
             }
+
+            CacheCleanerService.appQueue.clear()
+            CacheCleanerService.appQueue.addAll(targetPackages)
+            CacheCleanerService.isCleaningActive = true
+
+            val firstPackage =
+                CacheCleanerService.appQueue.removeAt(0)
+
+            CacheCleanerService.currentPackage = firstPackage
+
+            Toast.makeText(
+                this,
+                "Memulai pembersihan cache...",
+                Toast.LENGTH_SHORT
+            ).show()
+
+            openAppSettings(firstPackage)
         }
     }
 
-    private fun startCleaningProcess() {
-        CacheCleanerService.isCleaningActive = true
-        CacheCleanerService.appQueue.clear()
-        CacheCleanerService.appQueue.addAll(targetPackages)
-        openNextAppSettings()
+    private fun openAppSettings(pkg: String) {
+        val intent = Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            Uri.parse("package:$pkg")
+        )
+
+        startActivity(intent)
     }
 
-    private fun openNextAppSettings() {
-        if (CacheCleanerService.appQueue.isNotEmpty()) {
-            val pkg = CacheCleanerService.appQueue.removeAt(0)
-            try {
-                val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                    data = Uri.parse("package:$pkg")
-                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                }
-                startActivity(intent)
-            } catch (e: Exception) {
-                openNextAppSettings()
-            }
-        } else {
-            CacheCleanerService.isCleaningActive = false
-            Toast.makeText(this, "Pembersihan Selesai!", Toast.LENGTH_SHORT).show()
-        }
-    }
+    private fun isAccessibilityServiceEnabled(
+        context: Context,
+        service: Class<*>
+    ): Boolean {
 
-    private fun isAccessibilityServiceEnabled(context: Context, service: Class<*>): Boolean {
-        val expectedComponentName = "${context.packageName}/${service.name}"
-        val enabledServices = Settings.Secure.getString(
+        val expected =
+            context.packageName + "/" + service.name
+
+        val enabled = Settings.Secure.getString(
             context.contentResolver,
             Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES
         ) ?: return false
 
-        val colonSplitter = TextUtils.SimpleStringSplitter(':')
-        colonSplitter.setString(enabledServices)
-        while (colonSplitter.hasNext()) {
-            val componentName = colonSplitter.next()
-            if (componentName.equals(expectedComponentName, ignoreCase = true)) {
+        val splitter = TextUtils.SimpleStringSplitter(':')
+
+        splitter.setString(enabled)
+
+        while (splitter.hasNext()) {
+            if (splitter.next().equals(
+                    expected,
+                    ignoreCase = true
+                )
+            ) {
                 return true
             }
         }
+
         return false
     }
 }
